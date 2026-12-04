@@ -1,0 +1,111 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sarseg-canary-stable
+  namespace: sarseg-rollouts
+spec:
+  selector:
+    app: sarseg-canary
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sarseg-canary-preview
+  namespace: sarseg-rollouts
+spec:
+  selector:
+    app: sarseg-canary
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sarseg-bg-active
+  namespace: sarseg-rollouts
+spec:
+  selector:
+    app: sarseg-bluegreen
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sarseg-bg-preview
+  namespace: sarseg-rollouts
+spec:
+  selector:
+    app: sarseg-bluegreen
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+---
+apiVersion: traefik.io/v1alpha1
+kind: TraefikService
+metadata:
+  name: sarseg-canary-traffic
+  namespace: sarseg-rollouts
+spec:
+  weighted:
+    services:
+    - name: sarseg-canary-stable
+      port: 80
+    - name: sarseg-canary-preview
+      port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sarseg-canary
+  namespace: sarseg-rollouts
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`canary.sarseg.local`) || Host(`127.0.0.1`)
+    services:
+    - name: sarseg-canary-traffic
+      kind: TraefikService
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sarseg-bluegreen
+  namespace: sarseg-rollouts
+spec:
+  entryPoints:
+  - bgactive
+  routes:
+  - kind: Rule
+    match: PathPrefix(`/`)
+    services:
+    - name: sarseg-bg-active
+      kind: Service
+      port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sarseg-preview
+  namespace: sarseg-rollouts
+spec:
+  entryPoints:
+  - bgpreview
+  routes:
+  - kind: Rule
+    match: PathPrefix(`/`)
+    services:
+    - name: sarseg-bg-preview
+      kind: Service
+      port: 80

@@ -1,0 +1,30 @@
+{
+  "argoRollouts": "v1.10.2",
+  "traefik": "v3.8.0",
+  "kubernetes": "v1.32.2",
+  "context": "kind-sarseg-spinnaker",
+  "namespace": "sarseg-rollouts",
+  "baseImage": "sarseg-web:9984bc57",
+  "downloads": [
+    {
+      "file": "argo-install.yaml",
+      "url": "https://github.com/argoproj/argo-rollouts/releases/download/v1.10.2/install.yaml",
+      "sha256": "b8280994791eaee7eb91c8b84450efcc6e0292fca5aafc18c1b0ebc5d18dbefe"
+    },
+    {
+      "file": "kubectl-argo-rollouts.exe",
+      "url": "https://github.com/argoproj/argo-rollouts/releases/download/v1.10.2/kubectl-argo-rollouts-windows-amd64",
+      "sha256": "d41f9e4823f32e9270f4b9257d61f2ccb96e4097f2b4f8bc4ff39f01f1d4a90f"
+    },
+    {
+      "file": "traefik-crds.yaml",
+      "url": "https://raw.githubusercontent.com/traefik/traefik/v3.8.0/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml",
+      "sha256": "bd5d1fe7fd51d2c16c03fb102b13c83f6e0286d76ab5d0d6d097445c4133a483"
+    },
+    {
+      "file": "traefik-rbac.yaml",
+      "url": "https://raw.githubusercontent.com/traefik/traefik/v3.8.0/docs/content/reference/dynamic-configuration/kubernetes-crd-rbac.yml",
+      "sha256": "01e592c73d42c225351fe41b40162fc77ec5239773e7d7be81d40bba08f65f27"
+    }
+  ]
+}

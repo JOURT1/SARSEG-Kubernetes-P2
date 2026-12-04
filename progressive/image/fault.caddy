@@ -1,0 +1,3 @@
+handle / {
+  respond "SARSEG v2-fallo: error HTTP 503 inducido para validar rollback" 503
+}

@@ -1,0 +1,75 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: sarseg-canary
+  namespace: sarseg-rollouts
+spec:
+  replicas: 5
+  revisionHistoryLimit: 6
+  rollbackWindow:
+    revisions: 3
+  minReadySeconds: 3
+  progressDeadlineSeconds: 600
+  selector:
+    matchLabels:
+      app: sarseg-canary
+  template:
+    metadata:
+      labels:
+        app: sarseg-canary
+    spec:
+      containers:
+      - name: web
+        image: sarseg-progressive:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+        resources:
+          requests:
+            cpu: 25m
+            memory: 32Mi
+          limits:
+            cpu: 250m
+            memory: 128Mi
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 3
+        livenessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 10
+  strategy:
+    canary:
+      canaryService: sarseg-canary-preview
+      stableService: sarseg-canary-stable
+      maxSurge: 100%
+      maxUnavailable: 0
+      scaleDownDelaySeconds: 30
+      trafficRouting:
+        traefik:
+          weightedTraefikServiceName: sarseg-canary-traffic
+      steps:
+      - setWeight: 20
+      - pause:
+          duration: 60s
+      - pause: {}
+      - setWeight: 40
+      - pause:
+          duration: 60s
+      - pause: {}
+      - setWeight: 60
+      - pause:
+          duration: 60s
+      - pause: {}
+      - setWeight: 80
+      - pause:
+          duration: 60s
+      - pause: {}
+      - setWeight: 100
+      - pause:
+          duration: 60s
+      - pause: {}

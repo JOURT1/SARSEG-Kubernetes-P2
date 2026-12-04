@@ -1,0 +1,17 @@
+{
+  "samples": 1271,
+  "firstAt": "2026-12-04T20:25:20.383958+00:00",
+  "lastAt": "2026-12-04T20:36:31.566591+00:00",
+  "bluegreenActiveStatusCounts": {
+    "200": 1271
+  },
+  "canaryBeforeFaultStatusCounts": {
+    "200": 1132
+  },
+  "canaryOverallStatusCounts": {
+    "200": 1259,
+    "503": 12
+  },
+  "samplingIntervalSeconds": 0.5,
+  "scope": "HTTP GET root through real Traefik; functional fault deliberately returns 503 on the candidate"
+}

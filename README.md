@@ -1,5 +1,10 @@
 # SARSEG en Kubernetes
 
+## Nueva prueba: Argo Rollouts Canary y Blue Green
+
+[Implementación, guía de reproducción, capturas reales e informe](progressive/README.md).
+
+
 **Nueva práctica P2: [configuración continua con Spinnaker](spinnaker/README.md)**.
 Incluye Deployment, Service NodePort, HPA 2-5 por CPU y despliegue automático
 desde Git en un clúster local independiente. [Informe con capturas](spinnaker/output/pdf/Informe-SARSEG-Spinnaker-P2.pdf).

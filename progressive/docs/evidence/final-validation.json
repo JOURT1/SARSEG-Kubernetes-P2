@@ -1,0 +1,153 @@
+{
+  "checkedAtUTC": "2026-12-04T20:58:47.972423+00:00",
+  "checks": [
+    {
+      "check": "Application controllers are Rollouts",
+      "passed": true
+    },
+    {
+      "check": "Weights 20 40 60 80 100",
+      "passed": true
+    },
+    {
+      "check": "Timed and manual pauses at every weight",
+      "passed": true
+    },
+    {
+      "check": "BlueGreen manual approval",
+      "passed": true
+    },
+    {
+      "check": "Distinct v1 and v2 image IDs",
+      "passed": true
+    },
+    {
+      "check": "HTTP traffic 20 percent",
+      "passed": true
+    },
+    {
+      "check": "HTTP traffic 40 percent",
+      "passed": true
+    },
+    {
+      "check": "HTTP traffic 60 percent",
+      "passed": true
+    },
+    {
+      "check": "HTTP traffic 80 percent",
+      "passed": true
+    },
+    {
+      "check": "HTTP traffic 100 percent",
+      "passed": true
+    },
+    {
+      "check": "Each stage observed at least 60 seconds before advance",
+      "passed": true
+    },
+    {
+      "check": "BlueGreen functional 503 isolated in preview",
+      "passed": true
+    },
+    {
+      "check": "Canary candidate has actual 503 responses",
+      "passed": true
+    },
+    {
+      "check": "Canary rollback v1 has 500 HTTP 200",
+      "passed": true
+    },
+    {
+      "check": "Both Rollouts Healthy",
+      "passed": true
+    },
+    {
+      "check": "Only support router is a Deployment",
+      "passed": true
+    },
+    {
+      "check": "47 original screenshot hashes verified",
+      "passed": true
+    },
+    {
+      "check": "Backend ready through all three routes",
+      "passed": true
+    },
+    {
+      "check": "PDF author and complete figures",
+      "passed": true
+    }
+  ],
+  "observedStageIntervals": [
+    {
+      "weight": 20,
+      "pauseStartedAt": "2026-12-04T20:25:25+00:00",
+      "nextStageOrCompletedAt": "2026-12-04T20:27:31+00:00",
+      "observedSeconds": 126.0
+    },
+    {
+      "weight": 40,
+      "pauseStartedAt": "2026-12-04T20:27:31+00:00",
+      "nextStageOrCompletedAt": "2026-12-04T20:29:05+00:00",
+      "observedSeconds": 94.0
+    },
+    {
+      "weight": 60,
+      "pauseStartedAt": "2026-12-04T20:29:05+00:00",
+      "nextStageOrCompletedAt": "2026-12-04T20:31:16+00:00",
+      "observedSeconds": 131.0
+    },
+    {
+      "weight": 80,
+      "pauseStartedAt": "2026-12-04T20:31:16+00:00",
+      "nextStageOrCompletedAt": "2026-12-04T20:32:47+00:00",
+      "observedSeconds": 91.0
+    },
+    {
+      "weight": 100,
+      "pauseStartedAt": "2026-12-04T20:32:47+00:00",
+      "nextStageOrCompletedAt": "2026-12-04T20:34:30.631584+00:00",
+      "observedSeconds": 103.632
+    }
+  ],
+  "intervalMethod": "Kubernetes pauseConditions startTime per stage; last stage ends at screenshot of Healthy v2. Durations include operator validation. Kubernetes aggregates similar Event messages; these are not claimed to be five separate Event objects.",
+  "rollouts": [
+    {
+      "name": "sarseg-bluegreen",
+      "phase": "Healthy",
+      "replicas": 2,
+      "image": "sarseg-progressive:v2"
+    },
+    {
+      "name": "sarseg-canary",
+      "phase": "Healthy",
+      "replicas": 5,
+      "image": "sarseg-progressive:v1"
+    }
+  ],
+  "health": [
+    {
+      "port": 15080,
+      "status": 200,
+      "body": {
+        "status": "ready"
+      }
+    },
+    {
+      "port": 15081,
+      "status": 200,
+      "body": {
+        "status": "ready"
+      }
+    },
+    {
+      "port": 15082,
+      "status": 200,
+      "body": {
+        "status": "ready"
+      }
+    }
+  ],
+  "pdfPages": 59,
+  "screenshotQualityReview": "Discarded stale 60-percent router image; final 100/0 router recaptured; added actual final Services panel."
+}
