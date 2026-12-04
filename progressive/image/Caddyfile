@@ -1,0 +1,23 @@
+:8080 {
+  header X-SARSEG-Version "__RELEASE__"
+  header Cache-Control "no-store"
+  handle /readyz {
+    respond "ready" 200
+  }
+  handle /version {
+    header Content-Type application/json
+    respond `{"application":"SARSEG","version":"__RELEASE__"}` 200
+  }
+  #FAULT_HANDLER
+  handle /api/* {
+    reverse_proxy api:8080
+  }
+  handle /health/* {
+    reverse_proxy api:8080
+  }
+  handle {
+    root * /srv
+    try_files {path} /index.html
+    file_server
+  }
+}
