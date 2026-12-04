@@ -9,3 +9,7 @@
 *.html text eol=lf
 *.png binary
 *.pdf binary
+
+*.jsonl text eol=lf
+
+*.jpg binary
