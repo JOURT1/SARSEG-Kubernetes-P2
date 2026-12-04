@@ -21,6 +21,7 @@ rules:
   - endpoints
   - secrets
   - nodes
+  - configmaps
   verbs:
   - get
   - list
