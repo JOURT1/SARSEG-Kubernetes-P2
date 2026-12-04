@@ -6,6 +6,8 @@ metadata:
 spec:
   replicas: 2
   revisionHistoryLimit: 6
+  rollbackWindow:
+    revisions: 3
   minReadySeconds: 3
   progressDeadlineSeconds: 600
   selector:
