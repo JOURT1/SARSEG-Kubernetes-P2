@@ -1,0 +1,27 @@
+[
+  {
+    "image": "sarseg-progressive:v1",
+    "id": "sha256:86f546af652635d00c265da71785b9521a5ec1093552040ef935a207ba2a873a",
+    "created": "2026-12-04T20:20:03.844308593Z",
+    "size": 23742283
+  },
+  {
+    "image": "sarseg-progressive:v2",
+    "id": "sha256:be5cd303b7bd62061ebf07ea0da46a8eb000b131a02a2bf18844a5327fe033e2",
+    "created": "2026-12-04T20:20:07.04638836Z",
+    "size": 23742287
+  },
+  {
+    "image": "sarseg-progressive:v2-fallo",
+    "id": "sha256:5721b88e18ceb2fe08956f9dacc06f5f6ceba71cece5f5f6dbfd453df3ee2a67",
+    "created": "2026-12-04T20:20:09.987516691Z",
+    "size": 23742356
+  },
+  {
+    "image": "sarseg-progressive:v2-fallo-http503",
+    "id": "sha256:6f13667ef1bc0019e05f850b4f3e2227867c5faa07c331c3b76fd7536913f7ad",
+    "created": "2026-12-04T20:31:51.007795581Z",
+    "size": 23742967,
+    "purpose": "Functional HTTP 503 fault with a successful readiness endpoint"
+  }
+]
